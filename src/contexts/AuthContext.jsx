@@ -17,7 +17,7 @@ export function useAuth() {
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [userProfile, setUserProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(auth));
   async function signup(email, password, name, phone) {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
@@ -49,6 +49,9 @@ export function AuthProvider({ children }) {
     setUserProfile(prev => ({ ...prev, name, phone }));
   }
   useEffect(() => {
+    if (!auth) {
+      return undefined;
+    }
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       try {
         setCurrentUser(user);

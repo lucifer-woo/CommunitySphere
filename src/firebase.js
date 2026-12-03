@@ -2,6 +2,18 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
+
+const requiredEnvVars = [
+  "VITE_FIREBASE_API_KEY",
+  "VITE_FIREBASE_AUTH_DOMAIN",
+  "VITE_FIREBASE_PROJECT_ID",
+  "VITE_FIREBASE_APP_ID"
+];
+
+export const missingFirebaseEnvVars = requiredEnvVars.filter(
+  (key) => !import.meta.env[key]
+);
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -14,14 +26,29 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-if (!firebaseConfig.apiKey && import.meta.env.DEV) {
-  console.warn(
-    "Firebase API key is missing. Ensure you have configured your environment variables in .env (see .env.example)."
-  );
+let app = null;
+let auth = null;
+let db = null;
+let storage = null;
+let firebaseInitError = null;
+
+if (missingFirebaseEnvVars.length > 0) {
+  firebaseInitError = `Missing required environment variable(s): ${missingFirebaseEnvVars.join(", ")}`;
+  if (import.meta.env.DEV) {
+    console.warn(
+      "Firebase config is missing. Ensure you have configured your environment variables in .env (see .env.example)."
+    );
+  }
+} else {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
+  } catch (err) {
+    firebaseInitError = err?.message || String(err);
+  }
 }
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+export { auth, db, storage, firebaseInitError };
 export default app;
