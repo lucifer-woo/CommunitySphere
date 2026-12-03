@@ -1,0 +1,60 @@
+.pf-page-title {
+  margin-bottom: 24px;
+  text-align: center;
+}
+.pf-msg {
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  text-align: center;
+}
+.pf-msg-success {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+.pf-msg-error {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.pf-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.pf-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+}
+.pf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+.pf-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pf-phone-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pf-submit-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
+}

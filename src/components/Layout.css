@@ -1,0 +1,278 @@
+.ly-nav {
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  gap: 32px;
+}
+.ly-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ly-brand-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ly-brand-title {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FF6B6B 0%, #ff8e53 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.2s ease;
+  line-height: 1.2;
+}
+.ly-brand-title:hover {
+  opacity: 0.9;
+}
+.ly-brand-tagline {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@media (max-width: 1200px) {
+  .ly-brand-tagline {
+    display: none;
+  }
+}
+.ly-brand-logo svg {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ly-brand:hover .ly-brand-logo svg {
+  transform: rotate(360deg);
+}
+.theme-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--nav-link-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+.theme-toggle-btn:hover {
+  background: var(--nav-link-hover-bg);
+  color: var(--nav-link-hover-color);
+  transform: rotate(15deg);
+}
+.ly-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.ly-greeting {
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-right: 8px;
+}
+.ly-logout-btn {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+}
+@media (max-width: 1100px) { .top-nav {
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.ly-user-actions {
+  margin-left: 0;
+}
+}
+.ly-notifications-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.ly-bell-btn {
+  background: transparent;
+  border: none;
+  color: var(--nav-link-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.ly-bell-btn:hover, .ly-bell-btn.active {
+  background: var(--nav-link-hover-bg);
+  color: var(--nav-link-hover-color);
+  transform: scale(1.05);
+}
+.ly-bell-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px var(--nav-bg);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0% {
+  box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.4), 0 0 0 2px var(--nav-bg);
+}
+70% {
+  box-shadow: 0 0 0 6px rgba(217, 56, 30, 0), 0 0 0 2px var(--nav-bg);
+}
+100% {
+  box-shadow: 0 0 0 0 rgba(217, 56, 30, 0), 0 0 0 2px var(--nav-bg);
+}
+}
+.ly-notifications-dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 380px;
+  max-height: 480px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+body.dark-theme .ly-notifications-dropdown {
+  background: rgba(26, 23, 19, 0.98);
+}
+.ly-notif-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+}
+.ly-notif-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.ly-mark-read-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+.ly-mark-read-btn:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+.ly-notif-list {
+  overflow-y: auto;
+  flex: 1;
+  max-height: 400px;
+}
+.ly-notif-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.ly-notif-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 20px;
+  gap: 14px;
+  border-bottom: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+.ly-notif-item:last-child {
+  border-bottom: none;
+}
+.ly-notif-item:hover {
+  background-color: var(--card-hover-bg);
+}
+.ly-notif-item.unread {
+  background-color: rgba(201, 111, 75, 0.05);
+}
+body.dark-theme .ly-notif-item.unread {
+  background-color: rgba(201, 111, 75, 0.08);
+}
+.ly-notif-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(201, 111, 75, 0.12);
+  color: var(--primary-color);
+}
+.notif-icon.notice {
+  color: #ff8e53;
+}
+.notif-icon.tweet {
+  color: #3b82f6;
+}
+.notif-icon.news {
+  color: #a855f7;
+}
+.ly-notif-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ly-notif-message {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.ly-notif-item.unread .ly-notif-message {
+  font-weight: 600;
+}
+.ly-notif-time {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.ly-notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) { .ly-notifications-dropdown {
+  position: fixed;
+  right: 16px;
+  left: 16px;
+  top: 70px;
+  width: auto;
+}
+}

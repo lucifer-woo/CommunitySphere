@@ -1,0 +1,108 @@
+.at-form-container {
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.at-logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.at-logo-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.at-logo-spin svg {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.at-form-container:hover .at-logo-spin svg {
+  transform: rotate(360deg);
+}
+.at-title {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 2.2rem;
+}
+.at-subtitle {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.at-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+}
+.at-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.at-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.at-submit-btn {
+  margin-top: 12px;
+  padding: 14px 24px;
+  font-size: 1.05rem;
+}
+.at-links-container {
+  margin-top: 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.at-forgot-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.at-forgot-btn:hover {
+  color: var(--primary-color);
+}
+.at-toggle-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.at-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-left: 6px;
+  transition: color 0.2s;
+}
+.at-toggle-btn:hover {
+  color: var(--primary-hover);
+}

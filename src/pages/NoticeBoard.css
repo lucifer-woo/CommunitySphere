@@ -1,0 +1,138 @@
+.nt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.nt-form-panel {
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.nt-form-title {
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+}
+.nt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nt-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.nt-file-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nt-form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.nt-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nt-card-image-container {
+  position: relative;
+  width: calc(100% + 40px);
+  margin: -20px -20px 20px -20px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.nt-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.nt-card-image-container:hover .nt-card-image {
+  transform: scale(1.05);
+}
+.nt-image-overlay-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.nt-card-image-container:hover .nt-image-overlay-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nt-card-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.nt-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.nt-card-title {
+  margin-bottom: 0;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+.nt-delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.nt-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+.nt-card-date {
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.nt-card-text {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+.nt-empty-state {
+  color: var(--text-secondary);
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.1rem;
+}
